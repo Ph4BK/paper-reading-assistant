@@ -1,0 +1,20 @@
+{
+    "config": {
+      "top_k": 15,
+      "top_n": 5,
+      "filter_refs": false,
+      "inject_abstract": false
+    },
+    "retrieval": {
+      "evaluated": 50,
+      "skipped": 0,
+      "top_k": 15,
+      "top_n": 5,
+      "filter_refs": false,
+      "inject_abstract": false,
+      "HitRate@5_rerank": 0.42,
+      "MRR_rerank": 0.2897,
+      "HitRate@5_search": 0.32,
+      "MRR_search": 0.1717
+    }
+}

@@ -7,3 +7,6 @@ requests
 numpy
 chromadb
 openai
+pypdf
+python-docx
+bert-score

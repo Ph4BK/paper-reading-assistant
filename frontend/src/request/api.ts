@@ -37,6 +37,7 @@ interface ItypeAPI<T> {
 }
 
 interface User {
+    id: number
     username: string
     email: string
     first_name: string
@@ -81,5 +82,90 @@ export const GetUserInfoByUserName = (params: { userName: string }): Promise<Use
 export const GetUserInfoList = (params: { skip: number, limit: number }): Promise<UserList> =>
     instance.get(`/api/users/`, {params});
 
+export const DeleteUser = (userId: number): Promise<void> =>
+    instance.delete(`/api/users/${userId}`);
+
+export const SetUserActive = (userId: number, isActive: boolean): Promise<User> =>
+    instance.patch(`/api/users/${userId}/active`, null, {params: {is_active: isActive}});
+
 export const ChatWithLLM = (data: LLMRequest): Promise<LLMResponse> =>
     instance.post(`/api/chat`, data);
+
+// ── 论文管理 ─────────────────────────────────────────────────────────────────
+
+export interface Paper {
+    id: number
+    user_id: number
+    filename: string
+    file_path: string
+    status: 'pending' | 'processing' | 'ready' | 'error'
+    created_at: string
+}
+
+export interface PaperList {
+    total: number
+    papers: Paper[]
+}
+
+export const UploadPaper = (file: File): Promise<Paper> => {
+    const form = new FormData()
+    form.append('file', file)
+    return instance.post('/api/papers/upload', form, {
+        headers: {'Content-Type': 'multipart/form-data'},
+    })
+}
+
+export const GetPapers = (): Promise<PaperList> =>
+    instance.get('/api/papers/')
+
+export const DeletePaper = (paperId: number): Promise<void> =>
+    instance.delete(`/api/papers/${paperId}`)
+
+// ── 对话 Session ─────────────────────────────────────────────────────────────
+
+export interface ChatSession {
+    id: number
+    paper_id: number
+    title: string
+    created_at: string
+}
+
+export interface SessionList {
+    sessions: ChatSession[]
+}
+
+export const CreateSession = (paperId: number, title = '新对话'): Promise<ChatSession> =>
+    instance.post(`/api/papers/${paperId}/sessions`, {title})
+
+export const GetSessions = (paperId: number): Promise<SessionList> =>
+    instance.get(`/api/papers/${paperId}/sessions`)
+
+export const DeleteSession = (sessionId: number): Promise<void> =>
+    instance.delete(`/api/sessions/${sessionId}`)
+
+// ── 消息 ─────────────────────────────────────────────────────────────────────
+
+export interface Reference {
+    text: string
+    page: number
+    chunk_idx: number
+    relevance_score: number | null
+}
+
+export interface ChatMessageItem {
+    id: number
+    role: 'user' | 'assistant'
+    content: string
+    references: Reference[] | null
+    created_at: string
+}
+
+export interface MessageList {
+    messages: ChatMessageItem[]
+}
+
+export const SendMessage = (sessionId: number, content: string): Promise<ChatMessageItem> =>
+    instance.post(`/api/sessions/${sessionId}/messages`, {content})
+
+export const GetMessages = (sessionId: number): Promise<MessageList> =>
+    instance.get(`/api/sessions/${sessionId}/messages`)

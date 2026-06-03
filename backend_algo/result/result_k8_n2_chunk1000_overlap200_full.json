@@ -1,0 +1,29 @@
+{
+  "config": {
+    "top_k": 8,
+    "top_n": 2,
+    "filter_refs": false,
+    "inject_abstract": false
+  },
+  "retrieval": {
+    "evaluated": 50,
+    "skipped": 0,
+    "top_k": 8,
+    "top_n": 2,
+    "filter_refs": false,
+    "inject_abstract": false,
+    "HitRate@2_rerank": 0.68,
+    "MRR_rerank": 0.63,
+    "HitRate@2_search": 0.32,
+    "MRR_search": 0.25
+  },
+  "generation": {
+    "evaluated": 50,
+    "skipped": 0,
+    "bert_model": "bert-base-chinese",
+    "BERTScore_P": 0.736,
+    "BERTScore_R": 0.7502,
+    "BERTScore_F1": 0.7415,
+    "BERTScore_F1_std": 0.0577
+  }
+}

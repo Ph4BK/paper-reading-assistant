@@ -1,5 +1,6 @@
 import axios from 'axios'
 import {useUserstore} from '@/store/user'
+import router from '@/router'
 
 // 创建axios实例
 const request = axios.create({
@@ -32,7 +33,13 @@ request.interceptors.response.use(
         return response.data
     },
     error => {
-        // 对响应错误做点什么
+        if (error?.response?.status === 401) {
+            const userStore = useUserstore()
+            userStore.token = 'token'
+            userStore.isSuperuser = false
+            router.push('/')
+            return Promise.reject(error)
+        }
         return Promise.reject(error)
     }
 )

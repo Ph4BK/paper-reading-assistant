@@ -1,0 +1,25 @@
+{
+  "config": {
+    "top_k": 20,
+    "top_n": 5
+  },
+  "retrieval": {
+    "evaluated": 50,
+    "skipped": 0,
+    "top_k": 20,
+    "top_n": 5,
+    "HitRate@5_rerank": 0.64,
+    "MRR_rerank": 0.474,
+    "HitRate@5_search": 0.36,
+    "MRR_search": 0.2067
+  },
+  "generation": {
+    "evaluated": 50,
+    "skipped": 0,
+    "bert_model": "bert-base-chinese",
+    "BERTScore_P": 0.7024,
+    "BERTScore_R": 0.7399,
+    "BERTScore_F1": 0.7195,
+    "BERTScore_F1_std": 0.0522
+  }
+}

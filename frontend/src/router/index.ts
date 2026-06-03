@@ -8,6 +8,8 @@ import Profile from "@/components/Profile.vue";
 import AddUser from "@/components/AddUser.vue";
 import Chat from "@/components/Chat.vue";
 import Register from "@/pages/Register.vue";
+import PaperList from "@/components/PaperList.vue";
+import PaperReader from "@/components/PaperReader.vue";
 
 const routes =
     [
@@ -48,6 +50,17 @@ const routes =
                 {
                     path: 'chat',
                     component: Chat,
+                },
+                {
+                    path: 'reader',
+                    name: 'PaperList',
+                    component: PaperList,
+                },
+                {
+                    path: 'reader/:id',
+                    name: 'PaperReader',
+                    component: PaperReader,
+                    props: true,
                 },
             ]
 

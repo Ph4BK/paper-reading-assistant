@@ -36,7 +36,7 @@ const rules = reactive<FormRules<typeof ruleForm>>({
   userName: [{validator: checkUserName, trigger: 'blur'}],
   password: [{validator: checkPassword, trigger: 'blur'}],
 })
-import {LoginApi} from "@/request/api";
+import {LoginApi, GetUserInfoByUserName} from "@/request/api";
 import {ElMessage} from 'element-plus'
 
 const submitForm = (formEl: FormInstance | undefined) => {
@@ -48,10 +48,12 @@ const submitForm = (formEl: FormInstance | undefined) => {
           username: ruleForm.userName,
           password: ruleForm.password
         })
-        console.log(res)
-        ElMessage.success('登陆成功')
         userStore.token = res.access_token
-        userStore.userName=ruleForm.userName
+        userStore.userName = ruleForm.userName
+        // 拉取用户信息，存储 is_superuser
+        const userInfo = await GetUserInfoByUserName({userName: ruleForm.userName})
+        userStore.isSuperuser = userInfo.is_superuser
+        ElMessage.success('登陆成功')
         await router.push({ name: 'IndexMain', params: { userName: ruleForm.userName } });
       } catch (e) {
         console.log(e)

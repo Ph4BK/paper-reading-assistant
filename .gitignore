@@ -1,3 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Python virtual environments
+env/
+venv/
+.venv/
+
+# Runtime data
+backend_algo/data_vector_db/
+backend/uploaded_papers/
+backend_algo/cache/
+backend_algo/paper_map.json
+
 # Logs
 logs
 *.log

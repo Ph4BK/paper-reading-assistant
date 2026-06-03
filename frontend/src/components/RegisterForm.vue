@@ -16,6 +16,15 @@ const registerForm = reactive({
   email:'',
 })
 
+const rules = reactive<FormRules<typeof registerForm>>({
+  userName: [{required: true, message: '请输入用户名', trigger: 'blur'},
+             {min: 1, max: 50, message: '用户名长度 1~50 个字符', trigger: 'blur'}],
+  password: [{required: true, message: '请输入密码', trigger: 'blur'},
+             {min: 6, message: '密码至少 6 位', trigger: 'blur'}],
+  email:    [{required: true, message: '请输入邮箱', trigger: 'blur'},
+             {type: 'email', message: '邮箱格式不正确', trigger: 'blur'}],
+})
+
 const submitForm = (formEl: FormInstance | undefined) => {
   if (!formEl) return
   formEl.validate(async (valid) => {
@@ -52,6 +61,7 @@ function jumpToLogin() {
   <el-form
       ref="ruleFormRef"
       :model="registerForm"
+      :rules="rules"
       style="max-width: 600px"
       label-width="auto"
       class="demo-ruleForm"

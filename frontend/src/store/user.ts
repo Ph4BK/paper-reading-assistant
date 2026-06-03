@@ -5,8 +5,9 @@ export const useUserstore = defineStore(
     {
         state() {
             return {
-                userName:'userName',
-                token:'token',
+                userName: 'userName',
+                token: 'token',
+                isSuperuser: false,
             }
         }
     }

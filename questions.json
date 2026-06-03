@@ -1,0 +1,402 @@
+[
+  {
+    "id": 1,
+    "paper": "LLM-Planner.pdf",
+    "Q": "LLM-Planner 的核心方法是什么？它与 SayCan 相比有何不同？",
+    "A": "LLM-Planner 直接使用大语言模型生成高层计划（即子目标序列），而非像 SayCan 那样对所有可行技能逐一打分排序。这避免了对环境先验知识的依赖，同时大幅降低了调用 LLM 的次数，在复杂和部分可观测环境中更具可扩展性。",
+    "P": 1,
+    "R": "different from SayCan, we use LLMs to directly generate plans instead of ranking admissible skills, obviating the need to have sufficient knowledge about the environment a priori while also significantly reducing the number of calls to LLMs"
+  },
+  {
+    "id": 2,
+    "paper": "LLM-Planner.pdf",
+    "Q": "LLM-Planner 在 ALFRED 数据集上的 few-shot 性能如何？",
+    "A": "尽管仅使用不到 0.5% 的配对训练数据，LLM-Planner 的性能与使用完整训练数据的近期基线方法相当。在相同的 few-shot 设置下，现有方法几乎无法成功完成任何任务。",
+    "P": 1,
+    "R": "Despite using less than 0.5% of paired training data, LLM-Planner achieves competitive performance with recent baselines that are trained using the full training data. Existing methods can barely complete any task successfully under the same few-shot setting."
+  },
+  {
+    "id": 3,
+    "paper": "LLM-Planner.pdf",
+    "Q": "LLM-Planner 采用了什么样的分层规划架构？",
+    "A": "LLM-Planner 使用高层规划器（HLP）和低层规划器组成的分层规划架构。LLM 生成高层计划（按顺序排列的子目标序列），低层规划器再将每个子目标映射为具体的原始动作序列以在当前环境中执行。",
+    "P": 2,
+    "R": "We use LLMs to generate high-level plans (HLPs), i.e., a sequence of subgoals that the agent needs to achieve, in the specified order, to accomplish the final goal specified by the language instruction. The low-level planner then maps each subgoal into a sequence of primitive actions for achieving that subgoal in the current environment and state."
+  },
+  {
+    "id": 4,
+    "paper": "LLM-Planner.pdf",
+    "Q": "当智能体在执行计划时遇到障碍，LLM-Planner 如何处理？",
+    "A": "LLM-Planner 支持基于环境观测的动态重规划。当智能体执行当前计划时被卡住，系统会将新的环境观测反馈给 LLM，由 LLM 重新规划，生成更贴合当前环境状态的计划，从而帮助智能体脱困继续执行任务。",
+    "P": 1,
+    "R": "When the embodied agent gets stuck during the execution of the current plan, LLM-Planner re-plans based on observations from the environment to generate a more grounded plan, which may help the agent get unstuck."
+  },
+  {
+    "id": 5,
+    "paper": "LLM-Planner.pdf",
+    "Q": "LLM-Planner 如何解决 LLM 生成计划缺乏物理落地性的问题？",
+    "A": "论文提出了一种简单而有效的方法，通过将当前环境的感知信息（观测到的物体和状态）传入 LLM，增强其物理落地能力，从而生成并动态更新与真实环境相符的计划，而不仅仅依赖 LLM 的常识知识。",
+    "P": 1,
+    "R": "we further propose a simple but effective way to enhance LLMs with physical grounding to generate and update plans that are grounded in the current environment"
+  },
+  {
+    "id": 6,
+    "paper": "Concept-Graph.pdf",
+    "Q": "ConceptGraphs 的核心思想是什么？",
+    "A": "ConceptGraphs 构建开放词汇的三维场景图：每个对象作为图节点，包含几何和语义特征；对象间的空间关系编码为图的边。通过融合 2D 基础模型（视觉语言模型和大语言模型）的输出来构建三维表示，无需对大型 3D 数据集进行训练或微调，即可泛化到新的语义类别。",
+    "P": 1,
+    "R": "ConceptGraphs, an open-vocabulary graph-structured representation for 3D scenes. ConceptGraphs is built by leveraging 2D foundation models and fusing their output to 3D by multi-view association. The resulting representations generalize to novel semantic classes, without the need to collect large 3D datasets or finetune models."
+  },
+  {
+    "id": 7,
+    "paper": "Concept-Graph.pdf",
+    "Q": "基于密集特征向量的三维场景表示存在哪两个关键缺陷？",
+    "A": "第一，为每个点分配语义特征向量高度冗余，消耗大量内存，导致在大场景中扩展性极差；第二，密集表示缺乏结构分解，不利于地图的动态更新，也不包含对象间的语义空间关系，限制了下游规划的效果。",
+    "P": 2,
+    "R": "assigning every point a semantic feature vector is highly redundant and consumes more memory than necessary, greatly limiting scalability to large scenes. Second, these dense representations do not admit an easy decomposition – this lack of structure makes them less amenable to dynamic updates to the map"
+  },
+  {
+    "id": 8,
+    "paper": "Concept-Graph.pdf",
+    "Q": "ConceptGraphs 对机器人场景表示提出了哪三个核心要求？",
+    "A": "三个核心要求：(1) 可扩展且高效维护，随场景体积和机器人运行时长增加仍可正常工作；(2) 开放词汇，不限于训练时预定义的概念类别，能在推理时处理新对象和概念；(3) 灵活的细节层次，既能支持需要密集几何信息的移动和操作任务，也能支持需要抽象语义信息的任务规划。",
+    "P": 2,
+    "R": "scalable and efficient to maintain, as the volume of the scene and the duration of the robot's operation increases; open-vocabulary, not limited to making inferences about a set of concepts that is predefined at training time; flexible level of detail to enable planning over a range of tasks"
+  },
+  {
+    "id": 9,
+    "paper": "Concept-Graph.pdf",
+    "Q": "ConceptGraphs 如何为每个对象分配语义标签？",
+    "A": "ConceptGraphs 利用大型视觉语言模型（LVLMs）和大语言模型（LLMs）为每个对象实例分配语义丰富的语言标签和描述，支持自由形式的语言查询。这一过程使用开箱即用的模型，无需任何训练或微调。",
+    "P": 2,
+    "R": "Objects are assigned language tags by leveraging large language models (LLMs) and large vision-language models (LVLMs), which provide semantically rich descriptions and enable free-form language querying, all while using off-the-shelf models (no training/finetuning)."
+  },
+  {
+    "id": 10,
+    "paper": "Concept-Graph.pdf",
+    "Q": "ConceptGraphs 支持哪些下游机器人任务？",
+    "A": "ConceptGraphs 支持多种下游规划任务，包括：复杂文本查询（如'我手腕疼，有什么能帮助的？'）、图像与语言联合查询、开放词汇拾放操作、可穿越性估计（traversability estimation）以及空间推理。系统已在轮式和足式移动机器人平台上进行了真实世界验证。",
+    "P": 1,
+    "R": "We implement and demonstrate ConceptGraphs on a number of real-world robotics tasks across wheeled and legged mobile robot platforms."
+  },
+  {
+    "id": 11,
+    "paper": "Embodied-Reasoner.pdf",
+    "Q": "Embodied-Reasoner 的核心创新是什么？",
+    "A": "Embodied-Reasoner 将 o1 风格的深度推理能力扩展到具身交互搜索任务，通过合成 9300 条包含 64000 张交互图像和 90000 种多样思维过程的 Observation-Thought-Action 轨迹来训练模型，使其具备视觉搜索、空间推理和自我反思能力，而非仅在语言或数学领域进行推理。",
+    "P": 1,
+    "R": "We present Embodied Reasoner, a model that extends o1 style reasoning to interactive embodied search tasks... we synthesize 9.3k coherent Observation-Thought-Action trajectories containing 64k interactive images and 90k diverse thinking processes (analysis, spatial reasoning, reflection, planning, and verification)."
+  },
+  {
+    "id": 12,
+    "paper": "Embodied-Reasoner.pdf",
+    "Q": "Embodied-Reasoner 采用了什么样的三阶段训练流程？",
+    "A": "三阶段训练流程依次为：(1) 模仿学习（Imitation Learning）——从合成的 OTA 轨迹学习基本行为模式；(2) 通过拒绝采样的自探索（Self-exploration via Rejection Sampling）——模型在环境中自主探索并筛选高质量轨迹；(3) 通过反思调优的自校正（Self-correction through Reflection Tuning）——使模型能够识别并纠正自身的错误。",
+    "P": 1,
+    "R": "We develop a three-stage training pipeline that progressively enhances the model's capabilities through imitation learning, self-exploration via rejection sampling, and self-correction through reflection tuning."
+  },
+  {
+    "id": 13,
+    "paper": "Embodied-Reasoner.pdf",
+    "Q": "Embodied-Reasoner 的思维过程包含哪五种类型？",
+    "A": "Embodied-Reasoner 的思维过程包含五种多样类型：情境分析（Situation Analysis）、空间推理（Spatial Reasoning）、自我反思（Self-Reflection）、任务规划（Task Planning）和验证（Verification）。这些多样化的思维过程形成连贯的图文交错轨迹。",
+    "P": 1,
+    "R": "90k diverse thinking processes (analysis, spatial reasoning, reflection, planning, and verification)"
+  },
+  {
+    "id": 14,
+    "paper": "Embodied-Reasoner.pdf",
+    "Q": "Embodied-Reasoner 与 OpenAI o1 等先进模型相比性能如何？",
+    "A": "在评估中，Embodied-Reasoner 超过 OpenAI o1 (+9%)、o3-mini (+24%) 和 Claude-3.7 (+13%)。分析显示模型存在更少的重复搜索和逻辑矛盾，在长时程复杂任务中优势尤为突出，真实世界实验同样验证了这一优越性。",
+    "P": 1,
+    "R": "it exceeds OpenAI o1, o3-mini, and Claude-3.7 by +9%, 24%, and +13%. Analysis reveals our model exhibits fewer repeated searches and logical inconsistencies, with particular advantages in complex long-horizon tasks."
+  },
+  {
+    "id": 15,
+    "paper": "Embodied-Reasoner.pdf",
+    "Q": "与数学推理相比，具身场景的推理面临哪些独特挑战？",
+    "A": "与主要依赖逻辑演绎的数学推理不同，具身场景要求三类额外能力：空间理解（Spatial Understanding）、基于交互历史的时间推理（Temporal Reasoning）以及持续的自我反思（Ongoing Self-reflection）。此外，轨迹是图像与文本交错的形式，需要在连续视觉交互中进行推理。",
+    "P": 1,
+    "R": "Unlike mathematical reasoning that relies primarily on logical deduction, embodied scenarios demand spatial understanding, temporal reasoning, and ongoing self-reflection based on interaction history."
+  },
+  {
+    "id": 16,
+    "paper": "SceneSmith.pdf",
+    "Q": "SceneSmith 的主要目标是什么？它要解决现有方法的哪些不足？",
+    "A": "SceneSmith 旨在从自然语言提示自动生成模拟就绪的室内环境。现有场景合成方法产生的场景家具稀疏，缺乏密集杂物、关节化家具和机器人操作所需的物理属性（碰撞、质量、惯量、摩擦力等），无法满足在多样化真实室内环境中训练和评估机器人的需求。",
+    "P": 1,
+    "R": "existing environments fail to capture the diversity and physical complexity of real indoor spaces. Current scene synthesis methods produce sparsely furnished rooms that lack the dense clutter, articulated furniture, and physical properties essential for robotic manipulation."
+  },
+  {
+    "id": 17,
+    "paper": "SceneSmith.pdf",
+    "Q": "SceneSmith 采用了什么样的分层 VLM 智能体架构？",
+    "A": "SceneSmith 通过连续阶段构建场景：从建筑布局设计，到家具摆放，再到小物体填充。每个阶段由三类 VLM 智能体协作完成：设计师（designer）负责生成方案，批评者（critic）进行质量评估，协调者（orchestrator）负责整体流程管理。",
+    "P": 1,
+    "R": "SceneSmith constructs scenes through successive stages—from architectural layout to furniture placement to small object population—each implemented as an interaction among VLM agents: designer, critic, and orchestrator."
+  },
+  {
+    "id": 18,
+    "paper": "SceneSmith.pdf",
+    "Q": "SceneSmith 在对象数量和物理稳定性方面取得了怎样的成果？",
+    "A": "SceneSmith 生成的对象数量是先前方法的 3-6 倍，同时保持不超过 2% 的对象间碰撞率，且 96% 的对象在物理仿真下保持稳定。这说明系统不仅能生成更丰富的场景，还能保证场景的物理合理性。",
+    "P": 1,
+    "R": "SceneSmith generates 3-6x more objects than prior methods, with <2% inter-object collisions and 96% of objects remaining stable under physics simulation."
+  },
+  {
+    "id": 19,
+    "paper": "SceneSmith.pdf",
+    "Q": "SceneSmith 的用户研究结果如何？",
+    "A": "在 205 名参与者的用户研究中，SceneSmith 相较于基线方法取得了 92% 的平均真实感胜率（realism win rate）和 91% 的平均提示忠实度胜率（prompt faithfulness win rate），说明生成的场景在视觉真实感和对输入描述的还原度上均显著优于对比方法。",
+    "P": 1,
+    "R": "In a user study with 205 participants, it achieves 92% average realism and 91% average prompt faithfulness win rates against baselines."
+  },
+  {
+    "id": 20,
+    "paper": "SceneSmith.pdf",
+    "Q": "SceneSmith 如何获取关节化对象（articulated objects）的资产？",
+    "A": "SceneSmith 框架采用混合资产获取策略：静态对象通过文本到三维合成（text-to-3D synthesis）按需生成；关节化对象则通过数据集检索获取。同时对所有对象进行物理属性估计，使其可直接在任意物理模拟器中使用。",
+    "P": 1,
+    "R": "The framework tightly integrates asset generation through text-to-3D synthesis for static objects, dataset retrieval for articulated objects, and physical property estimation."
+  },
+  {
+    "id": 21,
+    "paper": "MacroNav.pdf",
+    "Q": "MacroNav 要解决的核心挑战是什么？",
+    "A": "MacroNav 解决的核心挑战是：在未知环境中自主导航时，如何在保持较低计算成本的前提下，高效捕获同时涵盖几何细节、拓扑连接性和全局结构的多尺度空间理解，以支持部分可观测条件下的高层决策。",
+    "P": 1,
+    "R": "Autonomous navigation in unknown environments requires multi-scale spatial understanding that captures geometric details, topological connectivity, and global structure to support high-level decision making under partial observability. Existing approaches struggle to efficiently capture such multi-scale spatial understanding while maintaining low computational cost for real-time navigation."
+  },
+  {
+    "id": 22,
+    "paper": "MacroNav.pdf",
+    "Q": "MacroNav 的两个关键组件分别是什么？",
+    "A": "第一个是轻量级上下文编码器（context encoder），通过多任务自监督学习训练，用于捕获多尺度、导航中心的空间表示；第二个是强化学习导航策略，将上下文编码器提取的表示与基于图的推理无缝集成，以进行高效的动作选择。",
+    "P": 1,
+    "R": "a lightweight context encoder trained via multi-task self-supervised learning to capture multi-scale, navigation-centric spatial representations; and a reinforcement learning policy that seamlessly integrates these representations with graph-based reasoning for efficient action selection."
+  },
+  {
+    "id": 23,
+    "paper": "MacroNav.pdf",
+    "Q": "传统的基于规则的导航方法（如前沿探索、效用代价分配）有什么局限性？",
+    "A": "基于规则的方法（包括前沿探索启发式、预定义效用代价权衡函数、固定图构建和剪枝策略等）编码了刚性的场景特定假设，无法捕捉真实世界环境的语义和结构复杂性，导致对环境理解不足和导航效率欠佳。",
+    "P": 1,
+    "R": "Such rules encode rigid, scenario-specific assumptions rather than capturing the semantic and structural complexity of real-world environments, resulting in insufficient environmental understanding and suboptimal navigation efficiency."
+  },
+  {
+    "id": 24,
+    "paper": "MacroNav.pdf",
+    "Q": "MacroNav 在真实世界部署中取得了什么成果？",
+    "A": "真实世界部署验证了 MacroNav 的有效性。在成功率（SR）和路径长度加权成功率（SPL）两个核心导航指标上均显著超过现有最先进方法，同时具有更高的计算效率。",
+    "P": 1,
+    "R": "Real-world deployments further validate MacroNav's effectiveness, yielding significant gains over state-of-the-art navigation methods in both Success Rate (SR) and Success weighted by Path Length (SPL), with superior computational efficiency."
+  },
+  {
+    "id": 25,
+    "paper": "MacroNav.pdf",
+    "Q": "MacroNav 是在哪个期刊发表的？何时被接收？",
+    "A": "MacroNav 发表于 IEEE Robotics and Automation Letters（IEEE RA-L），于 2026 年 4 月被接收，属于最新发表的导航研究成果。",
+    "P": 1,
+    "R": "IEEE ROBOTICS AND AUTOMATION LETTERS. PREPRINT VERSION. ACCEPTED APR, 2026"
+  },
+  {
+    "id": 26,
+    "paper": "MSGNav.pdf",
+    "Q": "MSGNav 中多模态三维场景图（M3DSG）与传统场景图有何本质区别？",
+    "A": "传统三维场景图将丰富的视觉观察压缩为纯文本关系，造成视觉证据的不可逆损失和受限词汇表。M3DSG 通过用动态分配的图像替换文本关系边来保留视觉线索，从而支持无约束词汇和增强的视觉补充，实现更全面且具上下文感知的场景理解。",
+    "P": 1,
+    "R": "existing zero-shot methods that build explicit 3D scene graphs often compress rich visual observations into text-only relations, leading to high construction cost, irreversible loss of visual evidence, and constrained vocabularies. To address these limitations, we introduce the Multi-modal 3D Scene Graph (M3DSG), which preserves visual cues by replacing textual relational edges with dynamically assigned images."
+  },
+  {
+    "id": 27,
+    "paper": "MSGNav.pdf",
+    "Q": "MSGNav 包含哪四个主要功能模块？",
+    "A": "MSGNav 包含四个主要模块：(1) 关键子图选择模块（Key Subgraph Selection）用于高效推理；(2) 自适应词汇更新模块（Adaptive Vocabulary Update）支持开放词汇泛化；(3) 闭环推理模块（Closed-Loop Reasoning）确保精确的探索推理；(4) 基于可见性的视角决策模块（Visibility-based Viewpoint Decision）解决最后一公里问题。",
+    "P": 1,
+    "R": "MSGNav, a zero-shot navigation system that includes a Key Subgraph Selection module for efficient reasoning, an Adaptive Vocabulary Update module for open vocabulary support, and a Closed-Loop Reasoning module for accurate exploration reasoning... a Visibility-based Viewpoint Decision module to explicitly resolve it."
+  },
+  {
+    "id": 28,
+    "paper": "MSGNav.pdf",
+    "Q": "MSGNav 中所谓的'最后一公里'（last mile）问题具体指什么？",
+    "A": "最后一公里问题指的是在零样本导航中，当系统大致确定目标区域后，如何进一步确定到达目标的可行位置以及合适的最终观察视角（viewpoint）的问题。论文专门提出基于可见性的视角决策模块来明确解决这一挑战。",
+    "P": 1,
+    "R": "we further identify the 'last mile' problem in zero-shot navigation — determining the feasible target location with a suitable final viewpoint"
+  },
+  {
+    "id": 29,
+    "paper": "MSGNav.pdf",
+    "Q": "MSGNav 在哪些基准测试上验证了其先进性能？",
+    "A": "MSGNav 在 GOAT-Bench 和 HM3D-ObjNav 两个具有挑战性的具身导航基准上取得了当前最先进（state-of-the-art）的性能。",
+    "P": 1,
+    "R": "MSGNav achieves state-of-the-art performance on the challenging GOAT-Bench and HM3D-ObjNav benchmark."
+  },
+  {
+    "id": 30,
+    "paper": "MSGNav.pdf",
+    "Q": "MSGNav 为何选择零样本方法而非任务特定的强化学习训练？",
+    "A": "真实世界部署需要对开放词汇具有泛化能力，同时要求较低的训练开销。任务特定的强化学习训练需要大量专用数据，而零样本方法在满足这两个需求方面具有天然优势，因此论文选择零样本框架设计 MSGNav。",
+    "P": 1,
+    "R": "Real-world deployment requires open vocabulary generalization and low training overhead, motivating zero-shot methods rather than task-specific RL training."
+  },
+  {
+    "id": 31,
+    "paper": "slow4fast-VLN.pdf",
+    "Q": "slow4fast-VLN 的快推理（fast reasoning）模块和慢推理（slow reasoning）模块各承担什么职责？",
+    "A": "快推理模块是端到端策略网络，接收实时输入并输出动作，同时将执行记录积累在历史库中构建记忆；慢推理模块（基于 LLM 的智能体）分析快推理生成的记忆，通过深度反思提取能增强决策泛化能力的经验，并将其结构化存储以持续优化快推理模块。",
+    "P": 1,
+    "R": "The fast-reasoning module, an end-to-end strategy network, outputs actions via real-time input. It accumulates execution records in a history repository to build memory. The slow-reasoning module analyze the memories generated by the fast-reasoning module. Through deep reflection, it extracts experiences that enhance the generalization ability of decision-making."
+  },
+  {
+    "id": 32,
+    "paper": "slow4fast-VLN.pdf",
+    "Q": "GSA-VLN 任务的定义和核心挑战是什么？",
+    "A": "GSA-VLN（通用场景适应视觉语言导航）任务的训练集专注于住宅环境，而测试集包含非住宅场景（如购物中心、办公室、电影院），并引入基本指令、场景特定指令和用户风格指令三类变体。核心目标是评估智能体在不同建筑类型和指令风格下的场景泛化能力。",
+    "P": 1,
+    "R": "In the GSA-VLN task, the training set focuses on residential environments, while the test set includes non-residential scenes such as shopping malls, offices, and cinemas. It also incorporates basic, scene, and user-style instructions. The core goal is to evaluate the agent's scene generalization ability through diverse building types and instruction variations."
+  },
+  {
+    "id": 33,
+    "paper": "slow4fast-VLN.pdf",
+    "Q": "slow4fast-VLN 与将快慢推理视为独立机制的传统方法有何不同？",
+    "A": "不同于传统方法将快慢推理作为独立机制，slow4fast-VLN 建立了动态交互式的快慢推理框架：快推理积累执行记忆，慢推理从中提取泛化经验并反馈给快推理模块，两者持续互动形成闭环优化，使智能体能在开放世界中动态生成泛化策略。",
+    "P": 1,
+    "R": "Unlike traditional methods that treat fast-slow reasoning as independent mechanisms, our... establishing a dynamic interactive fast-slow reasoning framework"
+  },
+  {
+    "id": 34,
+    "paper": "slow4fast-VLN.pdf",
+    "Q": "传统 VLN 的封闭集假设（close-set assumption）存在什么问题？",
+    "A": "传统 VLN 假设训练和测试数据共享相同风格的输入图像和指令。然而真实世界是开放的，充满各种训练时未见过的环境和指令，这给封闭集方法带来了巨大困难，使其在开放环境中的泛化能力严重受限。",
+    "P": 1,
+    "R": "Traditional VLN often follows a close-set assumption, i.e., training and test data share the same style of the input images and instructions. However, the real world is open and filled with various unseen environments, posing enormous difficulties for close-set methods."
+  },
+  {
+    "id": 35,
+    "paper": "slow4fast-VLN.pdf",
+    "Q": "slow4fast 框架的设计灵感来源于什么？",
+    "A": "slow4fast 框架受到认知科学中人类快慢认知系统理论的启发。研究表明，通过快思考和慢思考两个认知系统的协同，人类能够生成稳定的行为策略，增强对开放世界的适应能力。论文将此机制引入视觉语言导航领域。",
+    "P": 1,
+    "R": "Recent research indicates that by means of fast and slow cognition systems, human beings could generate stable policies, which strengthen their adaptation for open world. Inspired by this idea, we propose the slow4fast-VLN"
+  },
+  {
+    "id": 36,
+    "paper": "AwareVLN.pdf",
+    "Q": "AwareVLN 的两个核心创新是什么？",
+    "A": "AwareVLN 的两个核心创新：(1) 结构化推理模块（structural reasoning module），促进智能体对空间和任务进度的自感知推理；(2) 带进度划分的自动数据引擎（automatic data engine with progress division），用于为自感知推理模块生成有效的训练数据。",
+    "P": 1,
+    "R": "Our approach features two key innovations: (1) a structural reasoning module that fosters spatial and task-oriented self-awareness, and (2) an automatic data engine with progress division for effective training."
+  },
+  {
+    "id": 37,
+    "paper": "AwareVLN.pdf",
+    "Q": "当前基于 VLM 的 VLN 方法存在什么主要缺陷？AwareVLN 如何弥补？",
+    "A": "当前基于 VLM 的 VLN 方法主要专注于训练 VLM 直接预测动作，忽视了利用其固有推理能力的潜力，导致导航过程无法解释且缺乏鲁棒性。AwareVLN 通过引入自感知推理机制，使智能体能够明确分析自身空间状态、任务进度和指令对齐情况，以完全端到端和数据驱动的方式弥补这一缺陷。",
+    "P": 1,
+    "R": "current VLM-based VLN methods primarily focus on taming VLMs for direct action prediction, overlooking the potential to harness their inherent reasoning capabilities. Consequently, the resulting end-to-end navigation process remains largely unexplainable and lacks robustness"
+  },
+  {
+    "id": 38,
+    "paper": "AwareVLN.pdf",
+    "Q": "AwareVLN 的自感知推理是如何触发的？",
+    "A": "AwareVLN 中的自感知结构化推理是选择性触发的，仅在关键导航节点处激活，而非每步都运行。这使智能体能够在真正需要时明确分析其空间状态、任务进度和指令对齐情况，兼顾效率与推理质量。",
+    "P": 1,
+    "R": "AwareVLN equips a VLN agent with self-aware, structured reasoning that is selectively triggered at key navigation points. Instead of relying solely on end-to-end action prediction, AwareVLN enables the agent to explicitly analyze its spatial state, task progress, and alignment with the instruction when such reasoning is truly needed"
+  },
+  {
+    "id": 39,
+    "paper": "AwareVLN.pdf",
+    "Q": "AwareVLN 与依赖显式场景地图的导航方法相比有何优势？",
+    "A": "显式构建场景地图进行启发式规划虽然直觉上有吸引力，但依赖额外的 3D 传感器（如 SLAM 系统），并且阻碍了大规模视觉语言预训练。AwareVLN 以完全端到端和数据驱动的方式实现自感知，无需额外传感器，同时保留了大规模预训练的优势。",
+    "P": 1,
+    "R": "explicitly building a scene map for heuristic planning is intuitively appealing but relies on additional 3D sensors and hinders large-scale vision-language pre-training. To bridge this gap, we propose AwareVLN... enabling it to understand the agent's state and task progress in a fully end-to-end and data-driven manner."
+  },
+  {
+    "id": 40,
+    "paper": "AwareVLN.pdf",
+    "Q": "AwareVLN 在哪个仿真平台上进行了评估？结论如何？",
+    "A": "AwareVLN 在 Habitat 仿真器的多个数据集上进行了大量实验，结果显示 AwareVLN 显著优于此前最先进的视觉语言导航方法，验证了自感知推理机制在 VLN 任务中的有效性。",
+    "P": 1,
+    "R": "Extensive experiments on various datasets in Habitat simulator show our AwareVLN significantly outperforms previous state-of-the-art vision-language navigation methods."
+  },
+  {
+    "id": 41,
+    "paper": "Data Scaling for Navigation.pdf",
+    "Q": "这项研究关于数据多样性与数据数量的核心发现是什么？",
+    "A": "核心发现是数据多样性远比数据数量重要。将训练集中地理位置数量翻倍可使导航错误减少约 15%，而仅增加现有位置的数据量带来的性能提升很快饱和。因此，扩展数据多样性（地理覆盖范围）是提升导航泛化能力的关键。",
+    "P": 1,
+    "R": "data diversity is far more important than data quantity. Doubling the number of geographical locations in a training set decreases navigation errors by ∼ 15%, while performance benefit from adding data from existing locations saturates with very little data."
+  },
+  {
+    "id": 42,
+    "paper": "Data Scaling for Navigation.pdf",
+    "Q": "该研究使用了什么规模的数据集进行实验？",
+    "A": "研究使用了一个精心策划的 4565 小时众包数据集，收集自 35 个国家 161 个地点，由全球分布的低成本人行道机器人远程操控示范构成。评估在 4 个国家的人行道机器人上进行，覆盖 125 公里的自主驾驶。",
+    "P": 1,
+    "R": "Using a curated 4,565-hour crowd-sourced dataset collected across 161 locations in 35 countries, we train policies for point goal navigation and evaluate their closed-loop control performance on sidewalk robots operating in four countries, covering 125 km of autonomous driving."
+  },
+  {
+    "id": 43,
+    "paper": "Data Scaling for Navigation.pdf",
+    "Q": "在噪声众包数据条件下，哪类模型架构表现更好？",
+    "A": "在噪声众包数据条件下，简单的基于回归的模型（regression-based models）优于生成式（generative）和基于序列（sequence-based）的架构。这说明模型复杂度并非越高越好，数据质量和任务特性决定了合适的架构选择。",
+    "P": 1,
+    "R": "with noisy crowd-sourced data, simple regression-based models outperform generative and sequence-based architectures."
+  },
+  {
+    "id": 44,
+    "paper": "Data Scaling for Navigation.pdf",
+    "Q": "该研究是第一个什么样的大规模研究？",
+    "A": "这是第一个大规模研究数据数量和数据多样性如何影响端到端、无地图视觉导航真实世界泛化能力的工作，专注于模仿学习导航策略在训练时未见过的环境中的泛化问题。",
+    "P": 1,
+    "R": "conducting the first large-scale study of how data quantity and data diversity affect real-world generalization in end-to-end, map-free visual navigation."
+  },
+  {
+    "id": 45,
+    "paper": "Data Scaling for Navigation.pdf",
+    "Q": "大规模训练数据能否实现未知环境中的零样本导航？效果如何？",
+    "A": "大规模训练数据可以实现未知环境中的零样本导航，性能接近使用环境特定示范训练的策略。但前提是数据具有足够的地理多样性，单纯增加同类型数据量的收益会快速饱和。",
+    "P": 1,
+    "R": "large-scale training data enables zero-shot navigation in unknown environments, approaching the performance of policies trained with environment-specific demonstrations."
+  },
+  {
+    "id": 46,
+    "paper": "unigoal.pdf",
+    "Q": "UniGoal 要解决的核心问题是什么？",
+    "A": "UniGoal 解决的核心问题是现有零样本方法针对特定目标类型（如对象类别、实例图像或文本描述）分别设计推理框架，整体流程差异很大，无法跨不同目标类型进行泛化。UniGoal 旨在用统一框架实现对三类目标的通用零样本导航。",
+    "P": 1,
+    "R": "Existing zero-shot methods build inference framework upon large language models (LLM) for specific tasks, which differs a lot in overall pipeline and fails to generalize across different types of goal."
+  },
+  {
+    "id": 47,
+    "paper": "unigoal.pdf",
+    "Q": "UniGoal 处理的三类目标导向导航子任务是什么？",
+    "A": "UniGoal 处理三类目标导向导航子任务：(1) 对象目标导航（Object-goal Navigation, ON）——根据对象类别（如'椅子'）导航；(2) 实例图像目标导航（Instance-image-goal Navigation, IIN）——根据特定实例的图像导航；(3) 文本目标导航（Text-goal Navigation, TN）——根据文字描述（如'左前方有茶几的椅子'）导航。",
+    "P": 1,
+    "R": "we focus on three representative types: object category, instance image and text description. These sub-tasks are also known as Object-goal Navigation (ON), Instance-image-goal Navigation (IIN) and Text-goal Navigation (TN)."
+  },
+  {
+    "id": 48,
+    "paper": "unigoal.pdf",
+    "Q": "UniGoal 如何通过统一图表示处理不同类型的目标？",
+    "A": "UniGoal 提出统一图表示来统一不同类型的目标（对象类别、实例图像和文本描述），并将智能体的观测转换为在线维护的场景图。通过一致的场景和目标表示，在保留大量结构信息的同时，利用 LLM 进行显式的基于图的推理。",
+    "P": 1,
+    "R": "we propose a uniform graph representation to unify different goals, including object category, instance image and text description. We also convert the observation of agent into an online maintained scene graph. With this consistent scene and goal representation, we preserve most structural information compared with pure text and are able to leverage LLM for explicit graph-based reasoning."
+  },
+  {
+    "id": 49,
+    "paper": "unigoal.pdf",
+    "Q": "UniGoal 在图匹配过程中根据匹配状态采用什么分阶段策略？",
+    "A": "UniGoal 在每个时刻对场景图和目标图进行匹配，根据匹配状态采用三种不同策略：零匹配时迭代搜索目标子图；部分匹配时利用坐标投影和锚点对齐推断目标位置；完全匹配时应用场景图校正和目标验证。还设计了黑名单机制确保各阶段之间的鲁棒切换。",
+    "P": 1,
+    "R": "The agent first iteratively searches subgraph of goal when zero-matched. With partial matching, the agent then utilizes coordinate projection and anchor pair alignment to infer the goal location. Finally scene graph correction and goal verification are applied for perfect matching. We also present a blacklist mechanism to enable robust switch between stages."
+  },
+  {
+    "id": 50,
+    "paper": "unigoal.pdf",
+    "Q": "UniGoal 与现有监督通用导航方法（如 GOAT）相比，性能如何？",
+    "A": "UniGoal 以单一模型在三类研究的导航任务上实现了最先进的零样本性能，甚至超过了针对特定任务的零样本方法，以及需要在大规模数据上训练策略网络的监督通用方法（如 GOAT）。这说明 UniGoal 在无需训练的情况下实现了更强的跨任务泛化能力。",
+    "P": 1,
+    "R": "our UniGoal achieves state-of-the-art zero-shot performance on three studied navigation tasks with a single model, even outperforming task-specific zero-shot methods and supervised universal methods."
+  }
+]

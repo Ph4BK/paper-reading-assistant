@@ -43,6 +43,12 @@ function change(key: string, keyPath: string[]) {
       </el-icon>
       <span>聊天</span>
     </el-menu-item>
+    <el-menu-item index="/index/reader">
+      <el-icon>
+        <document/>
+      </el-icon>
+      <span>论文阅读</span>
+    </el-menu-item>
   </el-menu>
 </template>
 
