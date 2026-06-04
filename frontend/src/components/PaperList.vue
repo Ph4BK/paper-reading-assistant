@@ -113,25 +113,27 @@ onMounted(fetchPapers)
           {{ row.created_at ? new Date(row.created_at).toLocaleString() : '—' }}
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="160" fixed="right">
+      <el-table-column label="操作" width="180" fixed="right">
         <template #default="{row}">
-          <el-button
-            type="primary"
-            :icon="Reading"
-            size="small"
-            :disabled="row.status !== 'ready'"
-            @click="openReader(row)"
-          >
-            阅读
-          </el-button>
-          <el-button
-            type="danger"
-            :icon="Delete"
-            size="small"
-            @click="handleDelete(row)"
-          >
-            删除
-          </el-button>
+          <div class="action-buttons">
+            <el-button
+              type="primary"
+              :icon="Reading"
+              size="small"
+              :disabled="row.status !== 'ready'"
+              @click="openReader(row)"
+            >
+              阅读
+            </el-button>
+            <el-button
+              type="danger"
+              :icon="Delete"
+              size="small"
+              @click="handleDelete(row)"
+            >
+              删除
+            </el-button>
+          </div>
         </template>
       </el-table-column>
     </el-table>
@@ -154,5 +156,12 @@ onMounted(fetchPapers)
 .header h2 {
   margin: 0;
   font-size: 20px;
+}
+.action-buttons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
 }
 </style>
